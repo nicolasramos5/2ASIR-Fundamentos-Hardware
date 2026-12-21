@@ -5,157 +5,206 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Práctica 14. Tu laboratorio de IA local</title>
   <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181c24;
+      --surface-2: #202631;
+      --text: #e6e9ef;
+      --muted: #a4adbc;
+      --border: #2d3544;
+      --accent: #4f8cff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.75rem 1.25rem;
+    }
+
+    .container {
       max-width: 960px;
-      margin: 24px auto;
-      padding: 0 16px;
-      color: #111;
-      line-height: 1.45;
+      margin: 0 auto;
     }
+
+    h1 {
+      margin: 0;
+      font-size: 1.65rem;
+    }
+
+    main {
+      padding: 1.75rem 1.25rem 3rem;
+    }
+
     section {
-      margin-bottom: 32px;
-      page-break-inside: avoid;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem;
+      margin-bottom: 1.5rem;
     }
+
     h2 {
+      margin: 0 0 0.9rem;
       font-size: 1.15rem;
-      margin: 0 0 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
     }
-    p {
-      margin: 0 0 12px;
-    }
+
     img {
       display: block;
-      max-width: 100%;
-      height: auto;
-      margin: 12px 0;
-      border: 1px solid #ccc;
-    }
-    table {
       width: 100%;
-      border-collapse: collapse;
-      margin: 12px 0;
-      font-size: 0.92rem;
+      height: auto;
+      margin: 0.75rem 0;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
     }
-    th, td {
-      border: 1px solid #444;
-      padding: 6px 8px;
-      text-align: left;
-    }
-    th {
-      background: #f2f2f2;
-    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 0.75rem;
     }
+
     @media (max-width: 700px) {
       .grid-2 {
         grid-template-columns: 1fr;
       }
     }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-2);
+    }
   </style>
 </head>
 <body>
-  <section id="ej1">
-    <h2>1. Hardware. Captura de Ajustes</h2>
-    <img src="p1_img1.png" alt="Captura de Hardware en LM Studio 0.4.28" />
-  </section>
-
-  <section id="ej2">
-    <h2>2. Carga. La memoria estimada de vuestros dos modelos con 4 096 y 32 768 tokens de contexto, y la explicación. Si un modelo es MLX y LM Studio no muestra la estimación, decidlo y anotad la memoria que ocupa una vez cargado (en la terminal, lms ps).</h2>
-    <div class="grid-2">
-      <img src="p2_img1.png" alt="Qwen3 8B Q4_K_M 4096 tokens" />
-      <img src="p2_img2.png" alt="Qwen Qwen3 8B 4096 tokens" />
+  <header>
+    <div class="container">
+      <h1>Práctica 14. Tu laboratorio de IA local</h1>
     </div>
-    <img src="p3_img1.png" alt="Librería Qwen3 8B Q3_K_M GGUF 3.84 GB" />
-  </section>
+  </header>
 
-  <section id="ej3">
-    <h2>3. Benchmark. Las cinco preguntas del material, tres veces cada una, con temperatura 0 y Think desactivado. Hoja de cálculo con todas las mediciones, las medias y una gráfica.</h2>
-    <img src="p4_img1.png" alt="Gráficas Velocidad de generación y Tiempo hasta el primer token" />
-    <table>
-      <thead>
-        <tr>
-          <th>Pregunta</th>
-          <th>Qwen3 8B Q3_K_M: 1.er token</th>
-          <th>Qwen3 8B Q3_K_M: tok/s</th>
-          <th>Qwen3 8B Q4_K_M: 1.er token</th>
-          <th>Qwen3 8B Q4_K_M: tok/s</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>1. Fotosíntesis</td>
-          <td>0.10s</td>
-          <td>86.69</td>
-          <td>0.27s</td>
-          <td>80.27</td>
-        </tr>
-        <tr>
-          <td>2. Cinco consejos</td>
-          <td>0.28s</td>
-          <td>84.45</td>
-          <td>0.23s</td>
-          <td>79.16</td>
-        </tr>
-        <tr>
-          <td>3. Traducción</td>
-          <td>0.16s</td>
-          <td>79.86</td>
-          <td>0.08s</td>
-          <td>70.79</td>
-        </tr>
-        <tr>
-          <td>4. Tren</td>
-          <td>0.03s</td>
-          <td>81.19</td>
-          <td>0.04s</td>
-          <td>75.29</td>
-        </tr>
-        <tr>
-          <td>5. Poema</td>
-          <td>0.13s</td>
-          <td>73.66</td>
-          <td>0.08s</td>
-          <td>71.77</td>
-        </tr>
-        <tr>
-          <td>Media</td>
-          <td>0.14s</td>
-          <td>81.17</td>
-          <td>0.14s</td>
-          <td>75.46</td>
-        </tr>
-      </tbody>
-    </table>
-    <img src="p4_img2.png" alt="Gráficas adicionales del benchmark" />
-  </section>
+  <main class="container">
+    <section id="ej-1">
+      <h2>1. Hardware. Captura de Ajustes</h2>
+      <img src="imgs/pagina_1.png" alt="1. Hardware" />
+    </section>
 
-  <section id="ej4">
-    <h2>4. Muestreo. El principio de un cuento sobre el objeto de vuestro grupo, con temperatura 0,2, 1 y 1,6, y con temperatura 1 y Top K 1.</h2>
-    <div class="grid-2">
-      <img src="p5_img1.png" alt="Temperatura 0.2" />
-      <img src="p5_img2.png" alt="Temperatura 1" />
-      <img src="p6_img1.png" alt="Temperatura 1.6" />
-      <img src="p6_img2.png" alt="Temperatura 1.6 y Top K 1" />
-    </div>
-  </section>
+    <section id="ej-2">
+      <h2>2. Carga. La memoria estimada de vuestros dos modelos con 4 096 y 32 768 tokens de contexto, y la explicación. Si un modelo es MLX y LM Studio no muestra la estimación, decidlo y anotad la memoria que ocupa una vez cargado (en la terminal, lms ps).</h2>
+      <div class="grid-2">
+        <img src="imgs/pagina_2.png" alt="2. Carga - Qwen3 8B" />
+        <img src="imgs/pagina_3.png" alt="2. Carga - Qwen3 8B librería" />
+      </div>
+    </section>
 
-  <section id="ej5">
-    <h2>5. Documento. Guardad el reglamento del planetario en un archivo de texto, adjuntadlo al chat y haced las tres preguntas de vuestro grupo y una pregunta que no esté en el documento. Comprobad cada respuesta en el reglamento.</h2>
-    <img src="p7_img1.png" alt="Respuesta a las preguntas sobre reglamento-planetario.txt" />
-  </section>
+    <section id="ej-3">
+      <h2>3. Benchmark. Las cinco preguntas del material, tres veces cada una, con temperatura 0 y Think desactivado. Hoja de cálculo con todas las mediciones, las medias y una gráfica.</h2>
+      <img src="imgs/pagina_4.png" alt="3. Benchmark" />
+      <table>
+        <thead>
+          <tr>
+            <th>Pregunta</th>
+            <th>Qwen3 8B Q3_K_M: 1.er token</th>
+            <th>Qwen3 8B Q3_K_M: tok/s</th>
+            <th>Qwen3 8B Q4_K_M: 1.er token</th>
+            <th>Qwen3 8B Q4_K_M: tok/s</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Fotosíntesis</td>
+            <td>0.10s</td>
+            <td>86.69</td>
+            <td>0.27s</td>
+            <td>80.27</td>
+          </tr>
+          <tr>
+            <td>2. Cinco consejos</td>
+            <td>0.28s</td>
+            <td>84.45</td>
+            <td>0.23s</td>
+            <td>79.16</td>
+          </tr>
+          <tr>
+            <td>3. Traducción</td>
+            <td>0.16s</td>
+            <td>79.86</td>
+            <td>0.08s</td>
+            <td>70.79</td>
+          </tr>
+          <tr>
+            <td>4. Tren</td>
+            <td>0.03s</td>
+            <td>81.19</td>
+            <td>0.04s</td>
+            <td>75.29</td>
+          </tr>
+          <tr>
+            <td>5. Poema</td>
+            <td>0.13s</td>
+            <td>73.66</td>
+            <td>0.08s</td>
+            <td>71.77</td>
+          </tr>
+          <tr>
+            <td>Media</td>
+            <td>0.14s</td>
+            <td>81.17</td>
+            <td>0.14s</td>
+            <td>75.46</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-  <section id="ej6">
-    <h2>6. Preset. Un preset con un System Prompt para un uso vuestro real.</h2>
-    <img src="p7_img2.png" alt="Preset Recepcionista" />
-  </section>
+    <section id="ej-4">
+      <h2>4. Muestreo. El principio de un cuento sobre el objeto de vuestro grupo, con temperatura 0,2, 1 y 1,6, y con temperatura 1 y Top K 1.</h2>
+      <div class="grid-2">
+        <img src="imgs/pagina_5.png" alt="4. Muestreo - Temperatura 0,2 y 1" />
+        <img src="imgs/pagina_6.png" alt="4. Muestreo - Temperatura 1,6 y Top K 1" />
+      </div>
+    </section>
 
-  <section id="ej7">
-    <h2>7. El experimento. El que indica vuestra tarjeta.</h2>
-    <img src="p7_img3.png" alt="Respuestas JSON del experimento" />
-  </section>
+    <section id="ej-5">
+      <h2>5. Documento. Guardad el reglamento del planetario en un archivo de texto, adjuntadlo al chat y haced las tres preguntas de vuestro grupo y una pregunta que no esté en el documento. Comprobad cada respuesta en el reglamento.</h2>
+      <img src="imgs/pagina_7.png" alt="5. Documento, 6. Preset y 7. El experimento" />
+    </section>
+
+    <section id="ej-6">
+      <h2>6. Preset. Un preset con un System Prompt para un uso vuestro real.</h2>
+      <img src="imgs/pagina_7.png" alt="6. Preset" />
+    </section>
+
+    <section id="ej-7">
+      <h2>7. El experimento. El que indica vuestra tarjeta.</h2>
+      <img src="imgs/pagina_7.png" alt="7. El experimento" />
+    </section>
+  </main>
 </body>
 </html>
