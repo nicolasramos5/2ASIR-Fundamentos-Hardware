@@ -5,409 +5,145 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Práctica 14. Tu laboratorio de IA local</title>
   <style>
-    :root {
-      --bg: #0f1115;
-      --surface: #181c24;
-      --surface-2: #202631;
-      --text: #e6e9ef;
-      --muted: #a4adbc;
-      --border: #2d3544;
-      --accent: #4f8cff;
-      --accent-2: #1fa38a;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.5;
     }
-
-    header {
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-      padding: 2rem 1.25rem;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    h1 {
-      margin: 0 0 0.5rem;
-      font-size: 1.75rem;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1.25rem;
-    }
-
-    nav a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.875rem;
-      padding: 0.35rem 0.7rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--surface-2);
-    }
-
-    nav a:hover {
-      border-color: var(--accent);
-    }
-
-    main {
-      padding: 2rem 1.25rem 3.5rem;
-    }
-
     section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 2rem;
     }
-
-    h2 {
-      margin: 0 0 1rem;
-      font-size: 1.25rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.5rem;
-    }
-
-    ul {
-      margin: 0.5rem 0 0;
-      padding-left: 1.25rem;
-    }
-
-    li {
-      margin-bottom: 0.4rem;
-    }
-
-    .note {
-      margin-top: 0.85rem;
-      padding: 0.75rem 1rem;
-      border-left: 3px solid var(--accent);
-      background: var(--surface-2);
-      color: var(--muted);
-      font-size: 0.9rem;
-      border-radius: 0 6px 6px 0;
-    }
-
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 0.75rem;
-      font-size: 0.92rem;
+      margin-top: 0.5rem;
     }
-
     th, td {
-      border: 1px solid var(--border);
-      padding: 0.6rem 0.75rem;
+      border: 1px solid #ccc;
+      padding: 0.5rem;
       text-align: left;
     }
-
-    th {
-      background: var(--surface-2);
-    }
-
-    .charts {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1rem;
-      margin-top: 1.25rem;
-    }
-
-    .chart-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem;
-    }
-
-    .chart-box h3 {
-      margin: 0 0 0.75rem;
-      font-size: 1rem;
-      text-align: center;
-    }
-
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-top: 0.75rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .swatch {
-      display: inline-block;
-      width: 12px;
-      height: 12px;
-      border-radius: 2px;
-      margin-right: 0.35rem;
-      vertical-align: middle;
-    }
-
-    .swatch-q3 { background: var(--accent); }
-    .swatch-q4 { background: var(--accent-2); }
-
     pre {
-      margin: 0.75rem 0 0;
-      padding: 0.9rem 1rem;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      background: #f4f4f4;
+      padding: 0.75rem;
       overflow-x: auto;
-      font-size: 0.88rem;
-      white-space: pre-wrap;
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      background: var(--surface-2);
-      padding: 0.1rem 0.35rem;
-      border-radius: 4px;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <h1>Práctica 14. Tu laboratorio de IA local</h1>
-      <p class="subtitle">Resumen basado exclusivamente en la información proporcionada.</p>
-      <nav aria-label="Secciones">
-        <a href="#hardware">1. Hardware</a>
-        <a href="#carga">2. Carga</a>
-        <a href="#benchmark">3. Benchmark</a>
-        <a href="#muestreo">4. Muestreo</a>
-        <a href="#documento">5. Documento</a>
-        <a href="#preset">6. Preset</a>
-        <a href="#experimento">7. El experimento</a>
-      </nav>
-    </div>
-  </header>
+  <h1>Práctica 14. Tu laboratorio de IA local</h1>
 
-  <main class="container">
-    <section id="hardware">
-      <h2>1. Hardware</h2>
-      <ul>
-        <li><strong>CPU:</strong> AMD Ryzen 5 5500</li>
-        <li><strong>RAM:</strong> 31,80 GB</li>
-        <li><strong>GPU:</strong> NVIDIA GeForce RTX 5060 Ti (VRAM: 15,90 GB, CUDA)</li>
-        <li><strong>Cliente:</strong> LM Studio 0.4.28</li>
-      </ul>
-    </section>
+  <section id="ej-1">
+    <h2>1. Hardware</h2>
+    <ul>
+      <li>CPU: AMD Ryzen 5 5500</li>
+      <li>RAM: 31,80 GB</li>
+      <li>GPU: NVIDIA GeForce RTX 5060 Ti (VRAM: 15,90 GB, CUDA)</li>
+      <li>Cliente: LM Studio 0.4.28</li>
+    </ul>
+  </section>
 
-    <section id="carga">
-      <h2>2. Carga</h2>
-      <ul>
-        <li><strong>Qwen3 8B (Q4_K_M, GGUF):</strong> memoria estimada 5,21 GB (GPU: 5,21 GB, Total: 5,21 GB) con contexto de 4 096 tokens y GPU Offload 36.</li>
-        <li><strong>Qwen3 8B (Q3_K_M, GGUF):</strong> memoria estimada 4,32 GB (GPU: 4,32 GB, Total: 4,32 GB) con contexto de 4 096 tokens (tamaño en librería: 3,84 GB).</li>
-      </ul>
-      <div class="note">
-        En las capturas no figura la estimación con 32 768 tokens de contexto ni la explicación solicitada.
-      </div>
-    </section>
+  <section id="ej-2">
+    <h2>2. Carga</h2>
+    <ul>
+      <li>Qwen3 8B (Q4_K_M, GGUF): memoria estimada 5,21 GB (GPU: 5,21 GB, Total: 5,21 GB) con contexto de 4 096 tokens y GPU Offload 36.</li>
+      <li>Qwen3 8B (Q3_K_M, GGUF): memoria estimada 4,32 GB (GPU: 4,32 GB, Total: 4,32 GB) con contexto de 4 096 tokens (tamaño en librería: 3,84 GB).</li>
+      <li>En las capturas no figura la estimación con 32 768 tokens de contexto ni la explicación solicitada.</li>
+    </ul>
+  </section>
 
-    <section id="benchmark">
-      <h2>3. Benchmark</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Pregunta</th>
-            <th>Qwen3 8B Q3_K_M: 1.er token</th>
-            <th>Qwen3 8B Q3_K_M: tok/s</th>
-            <th>Qwen3 8B Q4_K_M: 1.er token</th>
-            <th>Qwen3 8B Q4_K_M: tok/s</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>1. Fotosíntesis</td>
-            <td>0.10s</td>
-            <td>86.69</td>
-            <td>0.27s</td>
-            <td>80.27</td>
-          </tr>
-          <tr>
-            <td>2. Cinco consejos</td>
-            <td>0.28s</td>
-            <td>84.45</td>
-            <td>0.23s</td>
-            <td>79.16</td>
-          </tr>
-          <tr>
-            <td>3. Traducción</td>
-            <td>0.16s</td>
-            <td>79.86</td>
-            <td>0.08s</td>
-            <td>70.79</td>
-          </tr>
-          <tr>
-            <td>4. Tren</td>
-            <td>0.03s</td>
-            <td>81.19</td>
-            <td>0.04s</td>
-            <td>75.29</td>
-          </tr>
-          <tr>
-            <td>5. Poema</td>
-            <td>0.13s</td>
-            <td>73.66</td>
-            <td>0.08s</td>
-            <td>71.77</td>
-          </tr>
-          <tr>
-            <td><strong>Media</strong></td>
-            <td><strong>0.14s</strong></td>
-            <td><strong>81.17</strong></td>
-            <td><strong>0.14s</strong></td>
-            <td><strong>75.46</strong></td>
-          </tr>
-        </tbody>
-      </table>
+  <section id="ej-3">
+    <h2>3. Benchmark</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Pregunta</th>
+          <th>Qwen3 8B Q3_K_M: 1.er token</th>
+          <th>Qwen3 8B Q3_K_M: tok/s</th>
+          <th>Qwen3 8B Q4_K_M: 1.er token</th>
+          <th>Qwen3 8B Q4_K_M: tok/s</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. Fotosíntesis</td>
+          <td>0.10s</td>
+          <td>86.69</td>
+          <td>0.27s</td>
+          <td>80.27</td>
+        </tr>
+        <tr>
+          <td>2. Cinco consejos</td>
+          <td>0.28s</td>
+          <td>84.45</td>
+          <td>0.23s</td>
+          <td>79.16</td>
+        </tr>
+        <tr>
+          <td>3. Traducción</td>
+          <td>0.16s</td>
+          <td>79.86</td>
+          <td>0.08s</td>
+          <td>70.79</td>
+        </tr>
+        <tr>
+          <td>4. Tren</td>
+          <td>0.03s</td>
+          <td>81.19</td>
+          <td>0.04s</td>
+          <td>75.29</td>
+        </tr>
+        <tr>
+          <td>5. Poema</td>
+          <td>0.13s</td>
+          <td>73.66</td>
+          <td>0.08s</td>
+          <td>71.77</td>
+        </tr>
+        <tr>
+          <td>Media</td>
+          <td>0.14s</td>
+          <td>81.17</td>
+          <td>0.14s</td>
+          <td>75.46</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Las capturas incluyen tablas de medias y gráficas, pero no la hoja de cálculo con todas las mediciones individuales (tres repeticiones por pregunta).</p>
+  </section>
 
-      <div class="legend">
-        <span><i class="swatch swatch-q3"></i>Qwen3 8B Q3_K_M</span>
-        <span><i class="swatch swatch-q4"></i>Qwen3 8B Q4_K_M</span>
-      </div>
+  <section id="ej-4">
+    <h2>4. Muestreo</h2>
+    <ul>
+      <li>Objeto: «un espejo empañado».</li>
+      <li>Capturas con temperatura 0,2; 1; 1,6; y temperatura 1,6 con Top K 1 (en las capturas se muestra Top K 1 con temperatura 1,6, no con 1).</li>
+    </ul>
+  </section>
 
-      <div class="charts">
-        <div class="chart-box">
-          <h3>Velocidad de generación (tokens/s)</h3>
-          <canvas id="chartSpeed" width="400" height="240"></canvas>
-        </div>
-        <div class="chart-box">
-          <h3>Tiempo hasta el primer token (s)</h3>
-          <canvas id="chartTtft" width="400" height="240"></canvas>
-        </div>
-      </div>
+  <section id="ej-5">
+    <h2>5. Documento</h2>
+    <ul>
+      <li>Archivo adjunto: <code>reglamento-planetario.txt</code></li>
+      <li>Preguntas respondidas: (a) grupo escolar el 1 de enero, (b) persona de 70 años y nieto de 12, (c) hora de fin de «El cielo de los íberos», (d) objetos perdidos.</li>
+    </ul>
+  </section>
 
-      <div class="note">
-        Las capturas incluyen tablas de medias y gráficas, pero no la hoja de cálculo con todas las mediciones individuales (tres repeticiones por pregunta).
-      </div>
-    </section>
+  <section id="ej-6">
+    <h2>6. Preset</h2>
+    <ul>
+      <li>Preset «Recepcionista» con System Prompt: «Eres un recepcionista de una tienda de perfumes. Siempre terminas con un "Muchas gracias"».</li>
+    </ul>
+  </section>
 
-    <section id="muestreo">
-      <h2>4. Muestreo</h2>
-      <ul>
-        <li><strong>Objeto:</strong> «un espejo empañado».</li>
-        <li><strong>Configuraciones en capturas:</strong> temperatura 0,2; 1; 1,6; y temperatura 1,6 con Top K 1.</li>
-      </ul>
-      <div class="note">
-        En las capturas se muestra Top K 1 con temperatura 1,6, no con 1.
-      </div>
-    </section>
-
-    <section id="documento">
-      <h2>5. Documento</h2>
-      <ul>
-        <li><strong>Archivo adjunto:</strong> <code>reglamento-planetario.txt</code></li>
-        <li><strong>Preguntas respondidas:</strong>
-          <ol>
-            <li>(a) ¿Puede ir un grupo escolar el 1 de enero?</li>
-            <li>(b) ¿Cuánto pagan una persona de 70 años y su nieto de 12?</li>
-            <li>(c) ¿A qué hora termina la sesión «El cielo de los íberos»?</li>
-            <li>(d) ¿Qué se hacen con los objetos perdidos?</li>
-          </ol>
-        </li>
-      </ul>
-    </section>
-
-    <section id="preset">
-      <h2>6. Preset</h2>
-      <ul>
-        <li><strong>Nombre del preset:</strong> Recepcionista</li>
-        <li><strong>System Prompt:</strong> «Eres un recepcionista de una tienda de perfumes. Siempre terminas con un "Muchas gracias"»</li>
-      </ul>
-    </section>
-
-    <section id="experimento">
-      <h2>7. El experimento</h2>
-      <p>Capturas de respuestas JSON con campos <code>"respuesta"</code> y <code>"seguro"</code> sobre preguntas del reglamento del planetario:</p>
-      <ul>
-        <li>Entrada a sesión de cúpula cuando ya ha comenzado.</li>
-        <li>Día gratuito para todo el público.</li>
-      </ul>
-      <pre>{
+  <section id="ej-7">
+    <h2>7. El experimento</h2>
+    <p>Capturas de respuestas JSON con campos <code>"respuesta"</code> y <code>"seguro"</code> sobre preguntas del reglamento del planetario (entrada a sesión de cúpula ya comenzada, día gratuito).</p>
+    <pre>{
   "respuesta": "No, no se permite la entrada una vez empezada la sesión...",
   "seguro": true
 }</pre>
-    </section>
-  </main>
-
-  <script>
-    const labels = ["Fotosíntesis", "Consejos", "Traducción", "Tren", "Poema"];
-    const speedQ3 = [86.69, 84.45, 79.86, 81.19, 73.66];
-    const speedQ4 = [80.27, 79.16, 70.79, 75.29, 71.77];
-    const ttftQ3 = [0.10, 0.28, 0.16, 0.03, 0.13];
-    const ttftQ4 = [0.27, 0.23, 0.08, 0.04, 0.08];
-
-    function drawGroupedBars(canvasId, seriesA, seriesB, maxVal, colorA, colorB) {
-      const canvas = document.getElementById(canvasId);
-      const ctx = canvas.getContext("2d");
-      const w = canvas.width;
-      const h = canvas.height;
-      const padLeft = 42;
-      const padBottom = 36;
-      const padTop = 16;
-      const padRight = 12;
-      const plotW = w - padLeft - padRight;
-      const plotH = h - padTop - padBottom;
-
-      ctx.clearRect(0, 0, w, h);
-      ctx.strokeStyle = "#3a4457";
-      ctx.fillStyle = "#a4adbc";
-      ctx.font = "11px system-ui, sans-serif";
-
-      for (let i = 0; i <= 4; i++) {
-        const y = padTop + plotH - (i / 4) * plotH;
-        const val = ((maxVal * i) / 4).toFixed(maxVal <= 1 ? 2 : 0);
-        ctx.beginPath();
-        ctx.moveTo(padLeft, y);
-        ctx.lineTo(w - padRight, y);
-        ctx.stroke();
-        ctx.fillText(val, 4, y + 4);
-      }
-
-      const groupW = plotW / labels.length;
-      const barW = Math.min(20, groupW * 0.28);
-
-      labels.forEach((label, idx) => {
-        const baseX = padLeft + idx * groupW + groupW * 0.5;
-
-        const hA = (seriesA[idx] / maxVal) * plotH;
-        ctx.fillStyle = colorA;
-        ctx.fillRect(baseX - barW - 2, padTop + plotH - hA, barW, hA);
-
-        const hB = (seriesB[idx] / maxVal) * plotH;
-        ctx.fillStyle = colorB;
-        ctx.fillRect(baseX + 2, padTop + plotH - hB, barW, hB);
-
-        ctx.fillStyle = "#e6e9ef";
-        ctx.textAlign = "center";
-        ctx.fillText(label, baseX, h - 12);
-      });
-    }
-
-    drawGroupedBars("chartSpeed", speedQ3, speedQ4, 100, "#4f8cff", "#1fa38a");
-    drawGroupedBars("chartTtft", ttftQ3, ttftQ4, 0.32, "#4f8cff", "#1fa38a");
-  </script>
+  </section>
 </body>
 </html>
