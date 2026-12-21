@@ -81,6 +81,7 @@
       <li><a href="#prompt-debil">Prompt sencillo</a></li>
       <li><a href="#estructurado">Prompt estructurado</a></li>
       <li><a href="#meta">Meta-prompt</a></li>
+      <li><a href="#ej4">Ejercicio 4</a></li>
       <li><a href="#asistente">Otro asistente</a></li>
       <li><a href="#rubrica">Rúbrica</a></li>
       <li><a href="#verificacion">Verificación</a></li>
@@ -92,12 +93,11 @@
   <main>
     <section id="prompt-debil">
       <h2><span class="numero">01.</span>Prompt sencillo</h2>
-      <p>En primer lugar, se plantea una instrucción breve, de una sola frase, y se ejecuta en un asistente de inteligencia artificial en la nube. Después, se conserva la respuesta obtenida. Para esta prueba se utilizó <strong>Gemmi Neon</strong>.</p>
+      <p>En primer lugar, se plantea una instrucción breve, de una sola frase, y se ejecuta en un asistente de inteligencia artificial en la nube. Después, se conserva la respuesta obtenida. Para esta prueba se utilizó <strong>Gemini</strong>.</p>
       <div class="bloque">
         <strong>Prompt empleado</strong>
         <p>Preparar una excursión de un día para un grupo formado por 25 estudiantes.</p>
       </div>
-      <p><strong>Respuesta obtenida:</strong> <em>Excursión escolar 25 alumnos</em>. A continuación se recoge el contenido de la respuesta generada por Gemini.</p>
 
       <div class="bloque">
         <h3>Propuestas de destinos para la excursión</h3>
@@ -143,13 +143,11 @@
           <li><strong>Comunicación con las familias:</strong> enviar una circular con la hora de salida y llegada, la ropa recomendada, la comida y el agua que deben llevar y las normas sobre el uso de móviles.</li>
         </ul>
       </div>
-      <p class="nota"><strong>Observación:</strong> esta primera respuesta ofrece destinos y un horario general, pero no concreta un destino único ni ajusta la propuesta a todas las condiciones que aparecerán en el prompt estructurado posterior.</p>
-      <p class="fuente">El documento original menciona el archivo de respuesta, pero ese archivo no está incluido entre los materiales facilitados.</p>
     </section>
 
     <section id="estructurado">
       <h2><span class="numero">02.</span>Prompt estructurado (R-T-F)</h2>
-      <p>A continuación, se transforma la instrucción inicial utilizando la estructura R-T-F. Se incorporan datos concretos, un formato de entrega definido y varias condiciones que la respuesta debe respetar. También se empleó Gemmi Neon.</p>
+      <p>A continuación, se transforma la instrucción inicial utilizando la estructura R-T-F. Se incorporan datos concretos, un formato de entrega definido y varias condiciones que la respuesta debe respetar. También se empleó Gemini.</p>
       <div class="bloque">
         <h3>ROL</h3>
         <p>Compórtate como responsable de actividades extraescolares, con experiencia en planificación educativa, organización logística y desplazamientos urbanos.</p>
@@ -169,30 +167,158 @@
           <li>La actividad tendrá lugar entre las 08:30 y las 15:00. Se reservarán 45 minutos para comer en un espacio con aseos y se propondrá una opción bajo techo si llueve.</li>
         </ol>
       </div>
-      <p><strong>Respuesta obtenida:</strong> <em>Ej2.pdf</em>.</p>
-      <p class="fuente">El archivo Ej2.pdf aparece citado en el trabajo original, pero no se ha adjuntado en el material recibido.</p>
     </section>
 
     <section id="meta">
-      <h2><span class="numero">03.</span>Meta-prompt</h2>
-      <p>En esta fase se solicita al asistente que primero formule preguntas para conocer mejor las necesidades y, con la información recibida, redacte una instrucción más completa. Se responden sus preguntas y se ejecuta únicamente el prompt final que propone.</p>
+      <h2><span class="numero">03.</span>Meta-prompt: creación de una instrucción mediante preguntas</h2>
+      <p>En este ejercicio se pide al asistente que, antes de redactar el prompt definitivo, formule las preguntas necesarias para conocer las características de la excursión. La instrucción inicial establece un máximo de ocho preguntas y solicita que, una vez recibidas las respuestas, se entregue únicamente el prompt final.</p>
       <div class="bloque">
-        <strong>Prompt inicial:</strong>
-        <p><em>Organización de Excursión.pdf</em></p>
-        <strong>Prompt generado:</strong>
-        <p><em>Ej3.pdf</em></p>
+        <strong>Prompt inicial</strong>
+        <p>«Quiero que me ayudes a organizar una excursión de un día para un grupo de 25 alumnos. Antes de nada, hazme todas las preguntas que necesites (como máximo 8). Después, cuando te conteste, escribe tú el mejor prompt posible para conseguirlo. Solo el prompt».</p>
       </div>
-      <p class="fuente">Los dos documentos se nombran en el PDF original, aunque no forman parte de los archivos adjuntos disponibles.</p>
+      <h3>Preguntas y datos facilitados</h3>
+      <p>Gemini formuló cinco preguntas para concretar la propuesta. Las respuestas fueron:</p>
+      <ul>
+        <li><strong>Etapa y edad:</strong> Educación Secundaria Obligatoria, de 12 a 16 años.</li>
+        <li><strong>Temática:</strong> historia, museos y patrimonio.</li>
+        <li><strong>Presupuesto y transporte:</strong> menos de 15 € por alumno, utilizando transporte público o desplazamientos a pie.</li>
+        <li><strong>Contenido solicitado:</strong> un horario detallado de la jornada.</li>
+        <li><strong>Origen y regreso:</strong> IES Calderón de la Barca, en Pinto, utilizando transporte público.</li>
+      </ul>
+      <h3>Prompt final generado</h3>
+      <div class="bloque">
+        <p>Actúa como un experto en organización de excursiones escolares y actividades complementarias para Educación Secundaria en la Comunidad de Madrid, con conocimientos de transporte público, gestión de grupos escolares en museos y diseño de rutas históricas y patrimoniales para adolescentes.</p>
+        <p>Organiza una excursión cultural de un día para 25 alumnos de ESO de entre 12 y 16 años, acompañados por docentes, centrada en historia, museos y patrimonio.</p>
+        <p><strong>Datos y restricciones:</strong> la salida y el regreso serán desde el IES Calderón de la Barca, en Pinto (Madrid). Se utilizará exclusivamente transporte público —Cercanías, autobús o Metro— y desplazamientos a pie. Hay que tener en cuenta los tiempos de marcha desde el instituto hasta la estación o parada y los traslados en grupo. El presupuesto máximo será inferior a 15 € por alumno, incluyendo transporte y posibles entradas o visitas guiadas. Se deben priorizar tarifas escolares, entradas gratuitas para grupos educativos y espacios patrimoniales públicos, e indicar cómo cambiaría el coste si el alumnado dispone de Abono Transporte Joven. El ritmo debe ser dinámico, atractivo para adolescentes y realista para un grupo numeroso.</p>
+        <p><strong>El resultado debe incluir:</strong></p>
+        <ol>
+          <li>Una propuesta de destino histórico-patrimonial accesible desde Pinto en un día, justificada por su logística, interés curricular y presupuesto.</li>
+          <li>Un horario completo desde la salida del instituto hasta el regreso, en una tabla con tramo horario, actividad o desplazamiento, líneas de transporte y recorridos a pie, lugar exacto, coste por alumno y notas logísticas. Debe contemplar márgenes para el grupo, controles de acceso, aseos, almuerzo y comida, además de reservas previas.</li>
+          <li>Un resumen de viabilidad con el coste total estimado por alumno y las reservas o gestiones imprescindibles antes de la salida.</li>
+        </ol>
+        <p>La propuesta debe ser concreta y realista, evitando desplazamientos o actividades difíciles de realizar con 25 estudiantes.</p>
+      </div>
+    </section>
+
+    <section id="respuesta-ej3">
+      <h2><span class="numero">04.</span>Ej3: ejecución del meta-prompt — excursión escolar a Madrid</h2>
+      <p>Al utilizar el prompt generado, Gemini propone como destino Madrid histórico y patrimonial, combinando el Museo Arqueológico Nacional (MAN), el Paisaje de la Luz y el Madrid de los Austrias. La respuesta justifica la elección por la conexión de Pinto con Madrid mediante la línea C-3, el interés curricular del museo y la posibilidad de realizar actividades gratuitas.</p>
+      <h3>Horario propuesto por Gemini</h3>
+      <p>El siguiente cronograma reproduce la planificación que ofrece la respuesta. Es una propuesta orientativa, no un horario definitivo; habrá que adaptarlo al destino que finalmente se seleccione y comprobar los servicios de transporte para la fecha concreta.</p>
+      <div class="tabla-contenedor"><table>
+        <thead><tr><th>Hora</th><th>Actividad y recorrido</th><th>Coste indicado</th><th>Notas logísticas</th></tr></thead>
+        <tbody>
+          <tr><td>08:30–08:45</td><td>Reunión, pase de lista y organización en el IES Calderón de la Barca.</td><td>0 €</td><td>Comprobar autorizaciones, tarjetas sanitarias y títulos de transporte; organizar parejas de control.</td></tr>
+          <tr><td>08:45–09:05</td><td>Desplazamiento a pie desde el instituto hasta la estación de Pinto (aprox. 1,3 km).</td><td>0 €</td><td>Tiempo previsto para caminar en grupo, con un docente delante y otro cerrando la marcha.</td></tr>
+          <tr><td>09:05–09:20</td><td>Compra y validación de billetes y espera en la estación de Pinto.</td><td>2,60 € de ida, más 0,50 € de soporte Renfe &amp; Tú si fuera necesario; 0 € con abono.</td><td>Margen para organizar a los 25 alumnos y utilizar las máquinas de autoventa.</td></tr>
+          <tr><td>09:20–09:42</td><td>Cercanías C-3 desde Pinto hasta Madrid-Atocha.</td><td>Incluido en el billete.</td><td>Viaje directo; se recomienda subir agrupados en el mismo coche.</td></tr>
+          <tr><td>09:42–09:58</td><td>Transbordo interno y trayecto hasta Recoletos en C-2, C-7, C-8 o C-10.</td><td>0 € adicional según la respuesta.</td><td>Se reserva tiempo para cambiar de andén sin prisas.</td></tr>
+          <tr><td>09:58–10:15</td><td>Paseo hasta el MAN y almuerzo de media mañana.</td><td>0 € si llevan comida de casa.</td><td>Tomar el almuerzo antes de entrar al museo.</td></tr>
+          <tr><td>10:15–10:30</td><td>Acceso al Museo Arqueológico Nacional, consigna y aseos.</td><td>0 €; entrada escolar gratuita según la respuesta.</td><td>Reserva previa obligatoria; dividir al grupo en dos subgrupos de 12 y 13.</td></tr>
+          <tr><td>10:30–12:15</td><td>Visita didáctica al MAN: Prehistoria, Egipto, Hispania romana, Al-Ándalus y Edad Moderna.</td><td>0 € con visita conducida por docentes; unos 4 € opcionales para radioguías o mediación.</td><td>Visita organizada para alumnado de 12 a 16 años, con tiempo para recoger mochilas y usar los aseos.</td></tr>
+          <tr><td>12:15–12:35</td><td>Recorrido por el Paisaje de la Luz hasta la Puerta de Alcalá y El Retiro.</td><td>0 €</td><td>Paseo de unos 750 m con explicación histórica.</td></tr>
+          <tr><td>12:35–13:45</td><td>Comida tipo picnic y descanso supervisado en el Parque del Retiro.</td><td>0 € si llevan comida de casa.</td><td>Delimitar la zona de descanso y recoger los residuos.</td></tr>
+          <tr><td>13:45–15:15</td><td>Ruta patrimonial gamificada por Cibeles, calle de Alcalá, Puerta del Sol, Plaza Mayor y Plaza de la Villa.</td><td>0 €</td><td>Recorrido aproximado de 2,3 km, con retos de observación por equipos de cinco.</td></tr>
+          <tr><td>15:15–15:30</td><td>Acceso a la estación de Sol, recuento y espera.</td><td>2,60 € de vuelta según la respuesta; 0 € con abono.</td><td>Organizar al grupo antes de acceder al andén.</td></tr>
+          <tr><td>15:30–15:56</td><td>Cercanías C-3 desde Sol hasta Pinto.</td><td>Incluido en el billete.</td><td>Trayecto directo, sin transbordos.</td></tr>
+          <tr><td>15:56–16:15</td><td>Regreso a pie desde la estación de Pinto al instituto.</td><td>0 €</td><td>Recuento final y entrega del alumnado en el centro.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Resumen económico de la respuesta</h3>
+      <ul>
+        <li>Cercanías de ida y vuelta: 5,20 € según el cálculo de Gemini.</li>
+        <li>Tarjeta soporte Renfe &amp; Tú: 0,50 € si no se dispone de una.</li>
+        <li>Entrada al MAN y espacios patrimoniales: 0 € según la propuesta.</li>
+        <li>Total base indicado: entre 5,20 € y 5,70 € por alumno.</li>
+        <li>Con radioguías o mediador externo: entre 9,20 € y 9,70 €.</li>
+        <li>Con abono de transporte activo: 0 € de transporte, según el supuesto utilizado por Gemini.</li>
+      </ul>
+      <h3>Reservas y gestiones previas</h3>
+      <ol>
+        <li>Reservar la visita escolar al MAN con antelación y confirmar consigna, aforo y organización de subgrupos.</li>
+        <li>Comprobar qué alumnos disponen de abono activo y cuáles necesitan billetes ordinarios.</li>
+        <li>Tramitar las autorizaciones familiares y reunir información sanitaria y de alergias.</li>
+        <li>Preparar fichas o materiales para la ruta patrimonial y revisar la previsión meteorológica.</li>
+        <li>Prever una alternativa cubierta en caso de lluvia intensa.</li>
+      </ol>
+      <p class="nota">Las cantidades y los horarios anteriores son los que aparecen en la respuesta de Gemini. Se deben contrastar antes de organizar la salida; la comprobación de tarifas del trabajo se desarrolla en los apartados posteriores.</p>
+    </section>
+
+    <section id="ej4">
+      <h2><span class="numero">05.</span>Ej4: excursión cultural — Madrid histórico y los orígenes de la ciudad</h2>
+      <p>En esta conversación se plantea otra propuesta para los mismos 25 alumnos de ESO, de 12 a 16 años, con salida y regreso al IES Calderón de la Barca, en Pinto. La excursión utiliza Cercanías y recorridos a pie, con un presupuesto objetivo inferior a 15 € por alumno. El destino elegido es el Madrid de los Austrias y el Museo de San Isidro.</p>
+      <h3>Justificación del destino</h3>
+      <p>La respuesta recomienda el Madrid histórico por su conexión directa con Pinto mediante la línea C-3 y porque desde Sol se puede acceder caminando al casco antiguo. La visita permite trabajar la fundación islámica de Madrid, la Edad Media, la monarquía de los Austrias y la evolución urbana. El Museo de San Isidro tiene entrada gratuita y la propuesta combina su visita con espacios patrimoniales exteriores.</p>
+      <h3>Recorridos y tiempos estimados</h3>
+      <ul>
+        <li>IES Calderón de la Barca–Estación de Pinto: unos 2,16 km; se reservan 35 minutos para el grupo.</li>
+        <li>Pinto–Sol: Cercanías C-3 directo, aproximadamente 28–30 minutos.</li>
+        <li>Ruta por el Madrid histórico: unos 4,73 km, sin contar todas las paradas y actividades.</li>
+        <li>Regreso desde Sol a Pinto mediante la C-3 y caminata hasta el instituto.</li>
+      </ul>
+      <h3>Cronograma propuesto</h3>
+      <div class="tabla-contenedor"><table>
+        <thead><tr><th>Hora</th><th>Actividad y lugar</th><th>Coste por alumno</th><th>Notas logísticas</th></tr></thead>
+        <tbody>
+          <tr><td>08:10–08:20</td><td>Reunión, asistencia y organización en el IES Calderón de la Barca.</td><td>0 €</td><td>Comprobar autorizaciones, teléfonos de emergencia, agua y títulos de transporte.</td></tr>
+          <tr><td>08:20–08:55</td><td>Marcha a pie hasta la estación de Pinto.</td><td>0 €</td><td>Recorrido aproximado de 2,16 km; un docente encabeza y otro cierra el grupo.</td></tr>
+          <tr><td>08:55–09:15</td><td>Acceso a la estación, recuento, validación y espera.</td><td>0 €</td><td>Organizar al alumnado por parejas y prever margen para los tornos.</td></tr>
+          <tr><td>09:15–09:55</td><td>Cercanías C-3 desde Pinto hasta Sol.</td><td>1,85 €</td><td>La franja incluye margen de espera; confirmar el tren real en Renfe.</td></tr>
+          <tr><td>09:55–10:15</td><td>Presentación del recorrido en la Puerta del Sol.</td><td>0 €</td><td>Contextualización del Kilómetro Cero y la Casa de Correos.</td></tr>
+          <tr><td>10:15–10:35</td><td>Visita patrimonial y observación en la Plaza Mayor.</td><td>0 €</td><td>Identificar elementos arquitectónicos del siglo XVII y realizar fotografías.</td></tr>
+          <tr><td>10:35–10:50</td><td>Desplazamiento y explicación histórica en la Plaza de la Villa.</td><td>0 €</td><td>Observar edificios históricos y la antigua organización municipal.</td></tr>
+          <tr><td>10:50–11:05</td><td>Paseo hasta el Museo de San Isidro y control de entrada.</td><td>0 €</td><td>Confirmar la reserva y hacer recuento antes de acceder.</td></tr>
+          <tr><td>11:05–12:25</td><td>Visita al Museo de San Isidro por turnos.</td><td>0 €</td><td>Dos subgrupos de 12–13 alumnos, con un docente en cada uno; mientras uno visita, el otro realiza observación exterior.</td></tr>
+          <tr><td>12:25–12:45</td><td>Aseos, descanso e hidratación en el entorno del museo.</td><td>0 €</td><td>Utilizar los aseos antes de continuar.</td></tr>
+          <tr><td>12:45–13:00</td><td>Desplazamiento a pie hasta los Jardines de las Vistillas.</td><td>0 €</td><td>Recorrido aproximado de 465 m.</td></tr>
+          <tr><td>13:00–13:45</td><td>Almuerzo y descanso en los Jardines de las Vistillas.</td><td>0 € si llevan comida de casa.</td><td>Comida fría; utilizar las zonas permitidas y no dejar residuos.</td></tr>
+          <tr><td>13:45–14:00</td><td>Paseo hasta el Palacio Real.</td><td>0 €</td><td>Recorrido aproximado de 815 m y recuento al llegar.</td></tr>
+          <tr><td>14:00–14:35</td><td>Visita exterior al Palacio Real y la Plaza de Oriente.</td><td>0 €</td><td>Actividad sobre la monarquía borbónica, la arquitectura y el urbanismo; no se entra al palacio.</td></tr>
+          <tr><td>14:35–15:00</td><td>Regreso a pie hacia la estación de Sol.</td><td>0 €</td><td>Recorrido aproximado de 1,37 km, manteniendo el grupo compacto.</td></tr>
+          <tr><td>15:00–15:15</td><td>Control de asistencia y acceso al tren en Sol.</td><td>0 €</td><td>Margen para tornos, andén y embarque.</td></tr>
+          <tr><td>15:15–15:55</td><td>Cercanías C-3 desde Sol hasta Pinto.</td><td>1,85 €</td><td>Trayecto directo; comprobar el servicio correspondiente al día de la excursión.</td></tr>
+          <tr><td>15:55–16:30</td><td>Regreso a pie desde la estación al IES Calderón de la Barca.</td><td>0 €</td><td>Recuento final y entrega del alumnado en el centro.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nota">Los tramos ferroviarios son franjas de planificación, no horarios confirmados para una fecha concreta. La respuesta propone una jornada de martes a viernes, ya que el Museo de San Isidro cierra los lunes y algunos festivos.</p>
+      <h3>Organización de la visita al Museo de San Isidro</h3>
+      <p>La respuesta indica que el museo ofrece entrada gratuita y que su horario habitual es de martes a domingo, de 10:00 a 20:00. El recorrido aborda la Prehistoria, la presencia romana, el Madrid islámico y medieval y el establecimiento de la Corte. Para el grupo, recomienda solicitar dos turnos consecutivos: uno de 13 alumnos y otro de 12, cada uno acompañado por un docente. Es necesario confirmar con el museo que acepta ambas reservas y cómo contabiliza al profesorado.</p>
+      <h3>Presupuesto estimado por alumno</h3>
+      <div class="tabla-contenedor"><table>
+        <thead><tr><th>Concepto</th><th>Coste</th></tr></thead>
+        <tbody>
+          <tr><td>Cercanías Pinto–Sol</td><td>1,85 €</td></tr>
+          <tr><td>Cercanías Sol–Pinto</td><td>1,85 €</td></tr>
+          <tr><td>Museo de San Isidro</td><td>0 €</td></tr>
+          <tr><td>Palacio Real y espacios patrimoniales exteriores</td><td>0 €</td></tr>
+          <tr><td>Visitas guiadas de pago</td><td>0 €</td></tr>
+          <tr><td>Almuerzo traído de casa</td><td>0 €</td></tr>
+          <tr><th>Total estimado ordinario</th><th>3,70 €</th></tr>
+        </tbody>
+      </table></div>
+      <p>La respuesta calcula un margen de 11,30 € respecto al límite de 15 €. Si el alumnado ya dispone de un abono válido, el coste adicional del transporte podría ser cero. También menciona el Abono 7-14 gratuito, el Abono Joven para estudiantes de 15–16 años y posibles descuentos de grupo de Renfe. Señala que las tarifas y bonificaciones deben volver a comprobarse si el viaje se realiza en 2027.</p>
+      <h3>Reservas y gestiones imprescindibles</h3>
+      <ol>
+        <li>Solicitar la reserva escolar del Museo de San Isidro, proponiendo dos turnos consecutivos y esperando la confirmación.</li>
+        <li>Consultar con Renfe si se puede aplicar una tarifa de grupo escolar y realizar la gestión con antelación.</li>
+        <li>Comprobar el día anterior los horarios de la C-3, posibles incidencias y la parada en Sol.</li>
+        <li>Preparar listas de asistencia, parejas, subgrupos y responsabilidades de los docentes.</li>
+        <li>Informar a las familias del horario, autorizaciones, comida, agua, ropa y títulos de transporte.</li>
+        <li>Revisar la previsión meteorológica y preparar una alternativa cubierta para el almuerzo si llueve.</li>
+      </ol>
+      <h3>Valoración final de la respuesta</h3>
+      <p>La propuesta considera viable la excursión desde el punto de vista económico, curricular y logístico. Destaca como aspectos esenciales reservar el museo por subgrupos, comprobar los trenes y controlar el ritmo de marcha. El coste ordinario estimado es de 3,70 € por alumno, muy por debajo del máximo previsto.</p>
+      <p class="fuente">Los horarios, precios, condiciones de reserva y tarifas son los recogidos en la conversación del ejercicio 4; deben confirmarse con el museo y los operadores antes de realizar la actividad.</p>
     </section>
 
     <section id="asistente">
-      <h2><span class="numero">04.</span>Prueba con un segundo asistente</h2>
+      <h2><span class="numero">06.</span>Prueba con un segundo asistente</h2>
       <p>Para comparar los resultados, se ejecuta el prompt considerado más completo en una segunda herramienta de inteligencia artificial, diferente de la utilizada al principio.</p>
       <p><a href="https://chatgpt.com/share/6b254c70-74c8-83eb-9932-e47a60b54ca7" target="_blank" rel="noopener noreferrer">Consultar la conversación compartida en ChatGPT</a>.</p>
     </section>
 
     <section id="rubrica">
-      <h2><span class="numero">05.</span>Rúbrica de evaluación</h2>
+      <h2><span class="numero">07.</span>Rúbrica de evaluación</h2>
       <p>Para valorar las cuatro respuestas se establecen cuatro aspectos: adaptación a los datos del grupo, cumplimiento de las condiciones, respeto al formato solicitado y coherencia de las cifras. Las puntuaciones se recogen en la siguiente tabla.</p>
       <div class="tabla-contenedor">
         <table>
@@ -218,7 +344,7 @@
     </section>
 
     <section id="verificacion">
-      <h2><span class="numero">06.</span>Verificación de la información</h2>
+      <h2><span class="numero">08.</span>Verificación de la información</h2>
       <p>Se revisan tres afirmaciones concretas relacionadas con la excursión. Para contrastarlas se utilizan páginas oficiales de transporte y de museos.</p>
 
       <h3>1. Conexión en tren entre Pinto, Madrid y Aranjuez</h3>
@@ -238,7 +364,7 @@
     </section>
 
     <section id="comprobacion">
-      <h2><span class="numero">07.</span>Comprobación específica del grupo</h2>
+      <h2><span class="numero">09.</span>Comprobación específica del grupo</h2>
       <p>Para comprobar la propuesta generada por la inteligencia artificial, se revisan los datos de tarifas, líneas ferroviarias y horarios en las páginas oficiales de Renfe y del Consorcio Regional de Transportes de Madrid.</p>
 
       <h3>Revisión de los precios</h3>
@@ -259,7 +385,7 @@
     </section>
 
     <section id="conclusion" class="conclusion">
-      <h2><span class="numero">08.</span>Conclusión</h2>
+      <h2><span class="numero">10.</span>Conclusión</h2>
       <p>Tras revisar la información, podemos concluir que la excursión planteada mediante inteligencia artificial puede llevarse a cabo, aunque es necesario corregir algunos datos antes de ponerla en práctica. La diferencia más destacada se encuentra en el coste del transporte: el billete de tres zonas tiene un precio de 1,85 € por trayecto, y no de 2,60 €, por lo que el importe de ida y vuelta sería de 3,70 € por estudiante. También hay que considerar las condiciones de gratuidad para los menores de 15 años y los requisitos del Abono Transporte Joven.</p>
       <p>Por otra parte, se ha confirmado que Pinto está conectado con Madrid mediante la línea C-3 y que los desplazamientos entre las estaciones propuestas son posibles. Aun así, queda pendiente comprobar los horarios concretos cuando se establezca la fecha definitiva de la actividad.</p>
       <p>En definitiva, la IA resulta útil para preparar una primera planificación y organizar la información, pero sus respuestas no deben aceptarse sin revisarlas. Contrastar precios, recorridos y condiciones en fuentes oficiales permite detectar posibles errores y conseguir que la excursión sea más segura, realista y adecuada para el grupo.</p>
