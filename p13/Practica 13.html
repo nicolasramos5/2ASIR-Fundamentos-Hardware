@@ -1,1 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Práctica sobre el laboratorio de prompts y la organización de una excursión escolar.">
+  <title>Práctica 13 · Laboratorio de prompts</title>
+  <style>
+    :root {
+      --fondo: #f4f6fb; --superficie: #fff; --texto: #20283a;
+      --suave: #657087; --principal: #4658c8; --principal-oscuro: #303f9f;
+      --borde: #e3e7f0; --acento: #eaf0ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--fondo); color: var(--texto);
+      font: 16px/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    header {
+      color: white; padding: 64px 22px 54px;
+      background: linear-gradient(130deg, #26358f, #596be0);
+    }
+    .cabecera, main, footer { width: min(1050px, calc(100% - 36px)); margin: auto; }
+    .etiqueta { text-transform: uppercase; letter-spacing: .13em; font-size: .78rem; opacity: .8; font-weight: 700; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); line-height: 1.12; margin: 12px 0; }
+    header p { max-width: 700px; margin: 0; color: #e8ebff; font-size: 1.08rem; }
+    nav {
+      background: var(--superficie); border-bottom: 1px solid var(--borde);
+      position: sticky; top: 0; z-index: 5; overflow-x: auto;
+    }
+    nav ul {
+      width: min(1050px, calc(100% - 36px)); margin: auto; padding: 0;
+      display: flex; gap: 8px; list-style: none; white-space: nowrap;
+    }
+    nav a { display: block; padding: 13px 11px; color: var(--suave); text-decoration: none; font-size: .9rem; }
+    nav a:hover { color: var(--principal); }
+    main { padding: 34px 0 60px; }
+    section {
+      background: var(--superficie); border: 1px solid var(--borde);
+      border-radius: 18px; padding: clamp(20px, 4vw, 34px);
+      margin: 0 0 22px; box-shadow: 0 8px 26px rgba(28, 40, 85, .045);
+      scroll-margin-top: 70px;
+    }
+    h2 { font-size: 1.55rem; margin: 0 0 18px; line-height: 1.25; }
+    h3 { font-size: 1.08rem; margin: 25px 0 8px; }
+    p { margin: 9px 0 14px; }
+    .numero { color: var(--principal); font-weight: 800; margin-right: 8px; }
+    .nota { background: var(--acento); border-left: 4px solid var(--principal); padding: 13px 16px; border-radius: 8px; }
+    .bloque { background: #f8f9fd; border: 1px solid var(--borde); border-radius: 12px; padding: 17px; margin: 12px 0; }
+    .bloque strong { color: var(--principal-oscuro); }
+    ul, ol { padding-left: 23px; }
+    li { margin: 5px 0; }
+    a { color: var(--principal); overflow-wrap: anywhere; }
+    .tabla-contenedor { overflow-x: auto; margin: 15px 0; }
+    table { width: 100%; border-collapse: collapse; min-width: 590px; font-size: .94rem; }
+    th, td { padding: 12px; border: 1px solid var(--borde); text-align: left; vertical-align: top; }
+    th { background: #eef1ff; color: #303f9f; }
+    .puntuacion { font-weight: 700; text-align: center; }
+    .fuente { font-size: .94rem; color: var(--suave); }
+    .conclusion { background: linear-gradient(135deg, #eef1ff, #f8f9ff); border-color: #dce2ff; }
+    footer { color: var(--suave); padding: 0 0 35px; text-align: center; font-size: .9rem; }
+    @media (max-width: 600px) {
+      header { padding: 48px 0 40px; }
+      nav ul { width: max-content; margin-left: 12px; }
+      section { border-radius: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <div class="etiqueta">Práctica 13 · Actividad de tecnología</div>
+      <h1>El laboratorio de prompts</h1>
+      <p>Prueba de instrucciones para asistentes de inteligencia artificial y revisión de una propuesta de excursión escolar.</p>
+    </div>
+  </header>
 
+  <nav aria-label="Navegación principal">
+    <ul>
+      <li><a href="#prompt-debil">Prompt sencillo</a></li>
+      <li><a href="#estructurado">Prompt estructurado</a></li>
+      <li><a href="#meta">Meta-prompt</a></li>
+      <li><a href="#asistente">Otro asistente</a></li>
+      <li><a href="#rubrica">Rúbrica</a></li>
+      <li><a href="#verificacion">Verificación</a></li>
+      <li><a href="#comprobacion">Comprobación</a></li>
+      <li><a href="#conclusion">Conclusión</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="prompt-debil">
+      <h2><span class="numero">01.</span>Prompt sencillo</h2>
+      <p>En primer lugar, se plantea una instrucción breve, de una sola frase, y se ejecuta en un asistente de inteligencia artificial en la nube. Después, se conserva la respuesta obtenida. Para esta prueba se utilizó <strong>Gemmi Neon</strong>.</p>
+      <div class="bloque">
+        <strong>Prompt empleado</strong>
+        <p>Preparar una excursión de un día para un grupo formado por 25 estudiantes.</p>
+      </div>
+      <p><strong>Respuesta obtenida:</strong> <em>Excursión escolar 25 alumnos.docx.pdf</em>.</p>
+      <p class="fuente">El documento original menciona el archivo de respuesta, pero ese archivo no está incluido entre los materiales facilitados.</p>
+    </section>
+
+    <section id="estructurado">
+      <h2><span class="numero">02.</span>Prompt estructurado (R-T-F)</h2>
+      <p>A continuación, se transforma la instrucción inicial utilizando la estructura R-T-F. Se incorporan datos concretos, un formato de entrega definido y varias condiciones que la respuesta debe respetar. También se empleó Gemmi Neon.</p>
+      <div class="bloque">
+        <h3>ROL</h3>
+        <p>Compórtate como responsable de actividades extraescolares, con experiencia en planificación educativa, organización logística y desplazamientos urbanos.</p>
+        <h3>TAREA</h3>
+        <p>Prepara el plan detallado de una salida escolar de un día para 25 alumnos de 2.º de ESO, de entre 13 y 14 años, acompañados por dos docentes. La actividad comenzará y terminará en el IES Calderón de la Barca, situado en Pinto, el 15 de mayo. El destino deberá estar relacionado con los contenidos de Música y encontrarse dentro de nuestra provincia o comunidad autónoma.</p>
+        <h3>FORMATO</h3>
+        <p>Organiza el resultado en tres apartados:</p>
+        <ol>
+          <li>Una tabla por horas con los campos: horario, actividad o lugar visitado, medio de transporte y recorrido, precio por estudiante y alternativa en caso de lluvia.</li>
+          <li>Una lista de comprobación de hasta seis elementos sobre reservas, autorizaciones y documentos que deben prepararse.</li>
+          <li>Un modelo de circular para las familias, de un máximo de 120 palabras, escrito con un tono sencillo y cercano.</li>
+        </ol>
+        <h3>RESTRICCIONES</h3>
+        <ol>
+          <li>El trayecto de ida y el de vuelta deben realizarse obligatoriamente en transporte público desde el centro educativo.</li>
+          <li>El gasto completo no podrá ser superior a 15 € por alumno. En esa cantidad deben incluirse tanto los desplazamientos como las entradas con tarifa escolar.</li>
+          <li>La actividad tendrá lugar entre las 08:30 y las 15:00. Se reservarán 45 minutos para comer en un espacio con aseos y se propondrá una opción bajo techo si llueve.</li>
+        </ol>
+      </div>
+      <p><strong>Respuesta obtenida:</strong> <em>Ej2.pdf</em>.</p>
+      <p class="fuente">El archivo Ej2.pdf aparece citado en el trabajo original, pero no se ha adjuntado en el material recibido.</p>
+    </section>
+
+    <section id="meta">
+      <h2><span class="numero">03.</span>Meta-prompt</h2>
+      <p>En esta fase se solicita al asistente que primero formule preguntas para conocer mejor las necesidades y, con la información recibida, redacte una instrucción más completa. Se responden sus preguntas y se ejecuta únicamente el prompt final que propone.</p>
+      <div class="bloque">
+        <strong>Prompt inicial:</strong>
+        <p><em>Organización de Excursión.pdf</em></p>
+        <strong>Prompt generado:</strong>
+        <p><em>Ej3.pdf</em></p>
+      </div>
+      <p class="fuente">Los dos documentos se nombran en el PDF original, aunque no forman parte de los archivos adjuntos disponibles.</p>
+    </section>
+
+    <section id="asistente">
+      <h2><span class="numero">04.</span>Prueba con un segundo asistente</h2>
+      <p>Para comparar los resultados, se ejecuta el prompt considerado más completo en una segunda herramienta de inteligencia artificial, diferente de la utilizada al principio.</p>
+      <p><a href="https://chatgpt.com/share/6b254c70-74c8-83eb-9932-e47a60b54ca7" target="_blank" rel="noopener noreferrer">Consultar la conversación compartida en ChatGPT</a>.</p>
+    </section>
+
+    <section id="rubrica">
+      <h2><span class="numero">05.</span>Rúbrica de evaluación</h2>
+      <p>Para valorar las cuatro respuestas se establecen cuatro aspectos: adaptación a los datos del grupo, cumplimiento de las condiciones, respeto al formato solicitado y coherencia de las cifras. Las puntuaciones se recogen en la siguiente tabla.</p>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Respuesta evaluada</th>
+              <th>Adaptación a los datos</th>
+              <th>Respeto de las condiciones</th>
+              <th>Formato solicitado</th>
+              <th>Coherencia de cifras</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Prompt sencillo (Gemini)</td><td class="puntuacion">1</td><td class="puntuacion">1</td><td class="puntuacion">1</td><td>No indicado</td><td class="puntuacion">3</td></tr>
+            <tr><td>Prompt estructurado (Gemini)</td><td class="puntuacion">5</td><td class="puntuacion">5</td><td class="puntuacion">5</td><td class="puntuacion">5</td><td class="puntuacion">20</td></tr>
+            <tr><td>Meta-prompt (Gemini)</td><td class="puntuacion">4</td><td class="puntuacion">4</td><td class="puntuacion">5</td><td class="puntuacion">5</td><td class="puntuacion">18</td></tr>
+            <tr><td>Meta-prompt (ChatGPT)</td><td class="puntuacion">5</td><td class="puntuacion">5</td><td class="puntuacion">5</td><td class="puntuacion">5</td><td class="puntuacion">20</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>La comparación muestra que las instrucciones más detalladas obtuvieron mejores valoraciones que la petición inicial, especialmente en la adaptación a la situación y en el cumplimiento de los requisitos.</p>
+    </section>
+
+    <section id="verificacion">
+      <h2><span class="numero">06.</span>Verificación de la información</h2>
+      <p>Se revisan tres afirmaciones concretas relacionadas con la excursión. Para contrastarlas se utilizan páginas oficiales de transporte y de museos.</p>
+
+      <h3>1. Conexión en tren entre Pinto, Madrid y Aranjuez</h3>
+      <p><strong>Afirmación revisada:</strong> Madrid, con sus zonas históricas y museos, y Aranjuez aparecen como posibles destinos culturales para una salida de un día desde Pinto, utilizando Cercanías.</p>
+      <p><strong>Resultado de la comprobación:</strong> La información se considera correcta en el documento. La estación de Pinto está conectada con la línea C-3 de Cercanías Madrid, que enlaza con estaciones como Atocha y Sol, en Madrid, y con Aranjuez. Por ello, ambos destinos se plantean como opciones posibles para una excursión de una jornada.</p>
+      <p><strong>Fuente:</strong> <a href="https://www.renfe.com/es/es/cercanias/cercanias-madrid" target="_blank" rel="noopener noreferrer">Renfe – Cercanías Madrid</a>.</p>
+
+      <h3>2. Abono Transporte Joven para estudiantes de ESO</h3>
+      <p><strong>Afirmación revisada:</strong> Se pide analizar cómo influye disponer del Abono Transporte Joven en el presupuesto máximo de 15 € por estudiante, teniendo en cuenta las edades del alumnado.</p>
+      <p><strong>Resultado indicado en la verificación:</strong> El trabajo señala que el abono del Consorcio Regional de Transportes de Madrid está destinado a menores de 26 años y permite desplazamientos por la red de transporte público de las distintas zonas tarifarias de la Comunidad de Madrid. Según esa comprobación, quienes ya lo tengan activo no tendrían que pagar un importe adicional por el desplazamiento de la excursión.</p>
+      <p><strong>Fuente:</strong> <a href="https://www.crtm.es/" target="_blank" rel="noopener noreferrer">Consorcio Regional de Transportes de Madrid (CRTM)</a>.</p>
+
+      <h3>3. Entradas gratuitas y reservas para grupos escolares</h3>
+      <p><strong>Afirmación revisada:</strong> Se propone priorizar museos con entrada gratuita para estudiantes y comprobar los requisitos de reserva para un grupo de 25 alumnos de entre 12 y 16 años.</p>
+      <p><strong>Resultado de la comprobación:</strong> El documento considera que el acceso a museos estatales como el Museo Nacional del Prado y el Museo Arqueológico Nacional es gratuito para menores de 18 años y grupos escolares de centros docentes. También destaca que las visitas en grupo requieren reservar con antelación y respetar los límites de aforo establecidos.</p>
+      <p><strong>Fuentes:</strong> <a href="https://www.museodelprado.es" target="_blank" rel="noopener noreferrer">Museo Nacional del Prado</a> y <a href="https://www.man.es" target="_blank" rel="noopener noreferrer">Museo Arqueológico Nacional</a>.</p>
+    </section>
+
+    <section id="comprobacion">
+      <h2><span class="numero">07.</span>Comprobación específica del grupo</h2>
+      <p>Para comprobar la propuesta generada por la inteligencia artificial, se revisan los datos de tarifas, líneas ferroviarias y horarios en las páginas oficiales de Renfe y del Consorcio Regional de Transportes de Madrid.</p>
+
+      <h3>Revisión de los precios</h3>
+      <p>La respuesta de la IA indicaba que el billete de Pinto a Madrid costaba 2,60 € por trayecto, al considerar que el viaje correspondía a tres zonas. Sin embargo, según la consulta de tarifas recogida en el trabajo, el billete de tres zonas cuesta 1,85 €, mientras que los 2,60 € corresponden a cuatro zonas.</p>
+      <p>Por tanto, el precio inicial no sería correcto. El coste de los dos trayectos sería de <strong>3,70 € por alumno</strong>, sin incluir posibles gastos asociados a la tarjeta de soporte.</p>
+
+      <h3>Revisión de las líneas de Cercanías</h3>
+      <p>La propuesta recomienda utilizar la línea C-3 para viajar desde Pinto hasta Madrid-Atocha. Esta indicación se considera acertada porque Pinto forma parte de dicha línea.</p>
+      <p>Para el regreso, se plantea salir desde Sol y tomar la C-3 en dirección a Pinto, una conexión que también se considera posible. Además, el trayecto entre Atocha y Recoletos puede realizarse con otras líneas de Cercanías: C-1, C-2, C-7, C-8 y C-10.</p>
+
+      <h3>Revisión del Abono Transporte Joven</h3>
+      <p>La IA también afirmaba que los estudiantes con Abono Transporte Joven podían realizar el recorrido sin pagar un importe adicional. En la comprobación incluida en el documento se indica que, en 2026, este abono tiene un precio de 10 € mensuales y está dirigido a personas de 15 a 25 años.</p>
+      <p>Asimismo, se señala que los menores de 15 años disponen de transporte público gratuito en la Comunidad de Madrid. Por este motivo, no todos los integrantes del grupo necesitarían el Abono Joven, ya que las edades del alumnado están comprendidas entre los 12 y los 16 años.</p>
+
+      <h3>Revisión de los horarios</h3>
+      <p>La planificación de la IA propone salir de Pinto a las 09:20 y regresar desde Sol a las 15:30. No obstante, no es posible confirmar que esos trenes concretos circulen sin conocer la fecha definitiva del viaje. Será necesario consultar los horarios de Renfe antes de organizar la excursión.</p>
+      <p class="nota"><strong>Nota:</strong> Las edades y condiciones tarifarias aparecen descritas de forma diferente en los apartados de verificación y comprobación del documento original. Conviene confirmar las condiciones vigentes directamente con el CRTM antes de realizar el viaje.</p>
+    </section>
+
+    <section id="conclusion" class="conclusion">
+      <h2><span class="numero">08.</span>Conclusión</h2>
+      <p>Tras revisar la información, podemos concluir que la excursión planteada mediante inteligencia artificial puede llevarse a cabo, aunque es necesario corregir algunos datos antes de ponerla en práctica. La diferencia más destacada se encuentra en el coste del transporte: el billete de tres zonas tiene un precio de 1,85 € por trayecto, y no de 2,60 €, por lo que el importe de ida y vuelta sería de 3,70 € por estudiante. También hay que considerar las condiciones de gratuidad para los menores de 15 años y los requisitos del Abono Transporte Joven.</p>
+      <p>Por otra parte, se ha confirmado que Pinto está conectado con Madrid mediante la línea C-3 y que los desplazamientos entre las estaciones propuestas son posibles. Aun así, queda pendiente comprobar los horarios concretos cuando se establezca la fecha definitiva de la actividad.</p>
+      <p>En definitiva, la IA resulta útil para preparar una primera planificación y organizar la información, pero sus respuestas no deben aceptarse sin revisarlas. Contrastar precios, recorridos y condiciones en fuentes oficiales permite detectar posibles errores y conseguir que la excursión sea más segura, realista y adecuada para el grupo.</p>
+    </section>
+
+    <section id="fuentes">
+      <h2>Fuentes oficiales consultadas</h2>
+      <ul>
+        <li><a href="https://www.renfe.com/es/es/cercanias/cercanias-madrid" target="_blank" rel="noopener noreferrer">Renfe – Cercanías Madrid</a></li>
+        <li><a href="https://www.crtm.es/" target="_blank" rel="noopener noreferrer">Consorcio Regional de Transportes de Madrid</a></li>
+        <li><a href="https://www.museodelprado.es" target="_blank" rel="noopener noreferrer">Museo Nacional del Prado</a></li>
+        <li><a href="https://www.man.es" target="_blank" rel="noopener noreferrer">Museo Arqueológico Nacional</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Práctica 13 · El laboratorio de prompts</p>
+  </footer>
+</body>
+</html>
