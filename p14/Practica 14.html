@@ -6,56 +6,75 @@
   <title>Práctica 14. Tu laboratorio de IA local</title>
   <style>
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 900px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-      line-height: 1.5;
+      font-family: Arial, Helvetica, sans-serif;
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+      color: #111;
+      line-height: 1.45;
     }
     section {
-      margin-bottom: 2rem;
+      margin-bottom: 32px;
+      page-break-inside: avoid;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 0 0 12px;
+    }
+    p {
+      margin: 0 0 12px;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 12px 0;
+      border: 1px solid #ccc;
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 0.5rem;
+      margin: 12px 0;
+      font-size: 0.92rem;
     }
     th, td {
-      border: 1px solid #ccc;
-      padding: 0.5rem;
+      border: 1px solid #444;
+      padding: 6px 8px;
       text-align: left;
     }
-    pre {
-      background: #f4f4f4;
-      padding: 0.75rem;
-      overflow-x: auto;
+    th {
+      background: #f2f2f2;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 700px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <h1>Práctica 14. Tu laboratorio de IA local</h1>
-
-  <section id="ej-1">
-    <h2>1. Hardware</h2>
-    <ul>
-      <li>CPU: AMD Ryzen 5 5500</li>
-      <li>RAM: 31,80 GB</li>
-      <li>GPU: NVIDIA GeForce RTX 5060 Ti (VRAM: 15,90 GB, CUDA)</li>
-      <li>Cliente: LM Studio 0.4.28</li>
-    </ul>
+  <section id="ej1">
+    <h2>1. Hardware. Captura de Ajustes</h2>
+    <img src="p1_img1.png" alt="Captura de Hardware en LM Studio 0.4.28" />
   </section>
 
-  <section id="ej-2">
-    <h2>2. Carga</h2>
-    <ul>
-      <li>Qwen3 8B (Q4_K_M, GGUF): memoria estimada 5,21 GB (GPU: 5,21 GB, Total: 5,21 GB) con contexto de 4 096 tokens y GPU Offload 36.</li>
-      <li>Qwen3 8B (Q3_K_M, GGUF): memoria estimada 4,32 GB (GPU: 4,32 GB, Total: 4,32 GB) con contexto de 4 096 tokens (tamaño en librería: 3,84 GB).</li>
-      <li>En las capturas no figura la estimación con 32 768 tokens de contexto ni la explicación solicitada.</li>
-    </ul>
+  <section id="ej2">
+    <h2>2. Carga. La memoria estimada de vuestros dos modelos con 4 096 y 32 768 tokens de contexto, y la explicación. Si un modelo es MLX y LM Studio no muestra la estimación, decidlo y anotad la memoria que ocupa una vez cargado (en la terminal, lms ps).</h2>
+    <div class="grid-2">
+      <img src="p2_img1.png" alt="Qwen3 8B Q4_K_M 4096 tokens" />
+      <img src="p2_img2.png" alt="Qwen Qwen3 8B 4096 tokens" />
+    </div>
+    <img src="p3_img1.png" alt="Librería Qwen3 8B Q3_K_M GGUF 3.84 GB" />
   </section>
 
-  <section id="ej-3">
-    <h2>3. Benchmark</h2>
+  <section id="ej3">
+    <h2>3. Benchmark. Las cinco preguntas del material, tres veces cada una, con temperatura 0 y Think desactivado. Hoja de cálculo con todas las mediciones, las medias y una gráfica.</h2>
+    <img src="p4_img1.png" alt="Gráficas Velocidad de generación y Tiempo hasta el primer token" />
     <table>
       <thead>
         <tr>
@@ -111,39 +130,32 @@
         </tr>
       </tbody>
     </table>
-    <p>Las capturas incluyen tablas de medias y gráficas, pero no la hoja de cálculo con todas las mediciones individuales (tres repeticiones por pregunta).</p>
+    <img src="p4_img2.png" alt="Gráficas adicionales del benchmark" />
   </section>
 
-  <section id="ej-4">
-    <h2>4. Muestreo</h2>
-    <ul>
-      <li>Objeto: «un espejo empañado».</li>
-      <li>Capturas con temperatura 0,2; 1; 1,6; y temperatura 1,6 con Top K 1 (en las capturas se muestra Top K 1 con temperatura 1,6, no con 1).</li>
-    </ul>
+  <section id="ej4">
+    <h2>4. Muestreo. El principio de un cuento sobre el objeto de vuestro grupo, con temperatura 0,2, 1 y 1,6, y con temperatura 1 y Top K 1.</h2>
+    <div class="grid-2">
+      <img src="p5_img1.png" alt="Temperatura 0.2" />
+      <img src="p5_img2.png" alt="Temperatura 1" />
+      <img src="p6_img1.png" alt="Temperatura 1.6" />
+      <img src="p6_img2.png" alt="Temperatura 1.6 y Top K 1" />
+    </div>
   </section>
 
-  <section id="ej-5">
-    <h2>5. Documento</h2>
-    <ul>
-      <li>Archivo adjunto: <code>reglamento-planetario.txt</code></li>
-      <li>Preguntas respondidas: (a) grupo escolar el 1 de enero, (b) persona de 70 años y nieto de 12, (c) hora de fin de «El cielo de los íberos», (d) objetos perdidos.</li>
-    </ul>
+  <section id="ej5">
+    <h2>5. Documento. Guardad el reglamento del planetario en un archivo de texto, adjuntadlo al chat y haced las tres preguntas de vuestro grupo y una pregunta que no esté en el documento. Comprobad cada respuesta en el reglamento.</h2>
+    <img src="p7_img1.png" alt="Respuesta a las preguntas sobre reglamento-planetario.txt" />
   </section>
 
-  <section id="ej-6">
-    <h2>6. Preset</h2>
-    <ul>
-      <li>Preset «Recepcionista» con System Prompt: «Eres un recepcionista de una tienda de perfumes. Siempre terminas con un "Muchas gracias"».</li>
-    </ul>
+  <section id="ej6">
+    <h2>6. Preset. Un preset con un System Prompt para un uso vuestro real.</h2>
+    <img src="p7_img2.png" alt="Preset Recepcionista" />
   </section>
 
-  <section id="ej-7">
-    <h2>7. El experimento</h2>
-    <p>Capturas de respuestas JSON con campos <code>"respuesta"</code> y <code>"seguro"</code> sobre preguntas del reglamento del planetario (entrada a sesión de cúpula ya comenzada, día gratuito).</p>
-    <pre>{
-  "respuesta": "No, no se permite la entrada una vez empezada la sesión...",
-  "seguro": true
-}</pre>
+  <section id="ej7">
+    <h2>7. El experimento. El que indica vuestra tarjeta.</h2>
+    <img src="p7_img3.png" alt="Respuestas JSON del experimento" />
   </section>
 </body>
 </html>
